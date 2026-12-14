@@ -62,9 +62,35 @@ python tg.py -f message.txt
 
 Лимит Telegram: 4096 символов на сообщение. Текст длиннее скрипт сам разделит на несколько сообщений, по возможности по абзацам или строкам.
 
-## Использование вместе с Claude
+## Скилл для Claude Code (работает во всех проектах)
 
-Идея: ты пишешь Claude «отправь мне это в Telegram», а он запускает `tg.py` на твоём компьютере.
+После установки в любом проекте можно написать «отправь в тг: созвон в 19:00».
+
+1. Склонируй репозиторий в папку личных скиллов.
+
+   Windows (PowerShell):
+
+   ```powershell
+   git clone https://github.com/TouhruCreative/ClaudeToTelegramm.git "$HOME\.claude\skills\tg"
+   ```
+
+   macOS и Linux:
+
+   ```bash
+   git clone https://github.com/TouhruCreative/ClaudeToTelegramm.git ~/.claude/skills/tg
+   ```
+
+2. В этой папке скопируй `.env.example` в `.env` и впиши **свой** token и `chat_id` (шаги 1–3 из раздела «Установка»).
+3. Открой новый чат в Claude Code.
+
+Обновить скилл: `git pull` в той же папке. Файл `.env` при этом не изменится.
+
+У каждого должен быть свой бот. Не передавай никому свой token и `.env`.
+Скилл работает только в Claude Code на твоём компьютере, не в облачных сессиях.
+
+## Использование через подключённую папку
+
+Без установки скилла. Идея: ты пишешь Claude «отправь мне это в Telegram», а он запускает `tg.py` на твоём компьютере.
 
 1. В Claude desktop app открой чат и выбери **Add folder** в меню **+**.
 2. Подключи папку с этим проектом (где лежит `tg.py` и `.env`).
@@ -94,6 +120,7 @@ git push -u origin main
 ```
 cloud-to-telegram/
 ├── tg.py           # скрипт отправки
+├── SKILL.md        # скилл для Claude Code
 ├── .env.example    # шаблон конфига
 ├── .env            # твой реальный конфиг (не в git)
 ├── .gitignore
