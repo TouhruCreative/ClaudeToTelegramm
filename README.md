@@ -1,5 +1,9 @@
 # Cloud to Telegram
 
+![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-3776AB?logo=python&logoColor=white)
+![Telegram](https://img.shields.io/badge/Telegram-26A5E4?logo=telegram&logoColor=white)
+![Claude](https://img.shields.io/badge/Claude-D97757?logo=claude&logoColor=white)
+
 Минимальный Telegram-бот для отправки сообщений себе из командной строки.
 Один файл, без зависимостей: нужен только Python 3.8+.
 
